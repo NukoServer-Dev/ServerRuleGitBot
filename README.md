@@ -1,0 +1,2 @@
+# ServerRuleGitBot
+サーバーのルールをGitで管理するDiscordBot
