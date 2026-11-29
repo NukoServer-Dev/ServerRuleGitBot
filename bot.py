@@ -19,6 +19,7 @@ ERROR_EMOJI = os.environ.get('ERROR_EMOJI')
 REPO_FOLDER = os.environ.get('REPO_FOLDER')
 WEBHOOK_TEXT_PATH = os.environ.get('WEBHOOK_TEXT_PATH')
 WEBHOOK_MESSAGE_PATH = os.environ.get('WEBHOOK_MESSAGE_PATH')
+GIT_REPO_URL = os.environ.get('GIT_REPO_URL')
 
 @bot.tree.command(name="pull", description="手動で更新を適用します。")
 @discord.app_commands.default_permissions(manage_guild=True)
@@ -79,7 +80,6 @@ async def setup_channel(interaction: discord.Interaction, channel: discord.TextC
             await interaction.followup.send(f"{SUCCESS_EMOJI} セットアップしました。")
 
 @bot.tree.command(name="re-send", description="再度設置し直します。")
-@discord.app_commands.describe(channel="セットアップするチャンネル")
 @discord.app_commands.default_permissions(administrator=True)
 async def re_send_channel(interaction: discord.Interaction):
     await interaction.response.defer()
@@ -105,6 +105,11 @@ async def re_send_channel(interaction: discord.Interaction):
                     await f.write(str(msg.id))
 
                 await interaction.followup.send(f"{SUCCESS_EMOJI} 設置し直しました。")
+
+@bot.tree.command(name="repo", description="レポジトリURLを取得します。")
+@discord.app_commands.default_permissions(administrator=True)
+async def repo_url(interaction: discord.Interaction):
+    await interaction.response.send_message(content=GIT_REPO_URL)
 
 @bot.event
 async def on_ready():
